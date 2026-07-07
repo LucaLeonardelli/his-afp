@@ -1,3 +1,10 @@
+## Documentazione Esame UF14 - Migrazione Architetturale
+
+Qui di seguito sono presenti i link alle relazioni tecniche per le task opzionali svolte:
+* [Relazione Task 2](./docs/task2-domande.md)
+* [Relazione Task 3](./docs/task3-domande.md)
+
+
 # HIS AFP Management System
 
 Un sistema completo per la gestione del triage e dell'accesso al pronto soccorso. Questo progetto verrà usato come base
