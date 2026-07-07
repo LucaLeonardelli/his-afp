@@ -93,7 +93,9 @@ services:
       - "80:80"
       - "8080:8080"
       - "8999:8999"
+      - "5432:5432"
     volumes:
+      - ./gateway/nginx.conf:/etc/nginx/nginx.conf:ro
       - ./gateway:/etc/nginx/conf.d/:ro
     depends_on:
       - fe-sio
