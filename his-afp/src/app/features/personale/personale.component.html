@@ -1,0 +1,126 @@
+<div class="personale-container">
+  
+  <!-- INTESTAZIONE PAGINA -->
+  <header class="page-header">
+    <div>
+      <h1>Gestione Personale Sanitario</h1>
+      <p class="subtitle">Amministrazione degli operatori, ruoli e permessi d'accesso</p>
+    </div>
+  </header>
+
+  <div class="dashboard-grid">
+    
+    <!-- SEZIONE FORM: CREAZIONE UTENTE -->
+    <section class="card form-card">
+      <div class="card-header">
+        <div class="icon-badge">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+        </div>
+        <h2>Nuovo Operatore</h2>
+      </div>
+
+      <form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="modern-form">
+        
+        <div class="form-group">
+          <label for="username">Username Operatore</label>
+          <div class="input-wrapper">
+            <input 
+              id="username" 
+              type="text" 
+              formControlName="username" 
+              placeholder="es. m.rossi"
+              [class.is-invalid]="usernameControl?.touched && usernameControl?.invalid"
+            />
+            <span *ngIf="usernameControl?.pending" class="spinner"></span>
+          </div>
+          <small class="error-text" *ngIf="usernameControl?.touched && usernameControl?.hasError('usernameTaken')">
+            ⚠️ Username già in uso nel sistema
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password temporanea</label>
+          <input 
+            id="password" 
+            type="password" 
+            formControlName="password" 
+            placeholder="••••••••"
+            [class.is-invalid]="passwordControl?.touched && passwordControl?.invalid"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="role">Ruolo Operativo</label>
+          <select id="role" formControlName="role">
+            <option *ngFor="let r of roles" [value]="r">
+              {{ roleLabels[r] || r }}
+            </option>
+          </select>
+        </div>
+
+        <button type="submit" [disabled]="userForm.invalid" class="btn-primary">
+          <span>Salva Operatore</span>
+        </button>
+
+      </form>
+    </section>
+
+    <!-- SEZIONE LISTA OPERATORI -->
+    <section class="card list-card">
+      <div class="card-header space-between">
+        <div class="header-title">
+          <h2>Operatori Registrati</h2>
+          <span class="count-badge">{{ gestionePersonale.users().length }} totali</span>
+        </div>
+      </div>
+
+      <div class="users-grid">
+        <div *ngFor="let u of gestionePersonale.users()" class="user-item-card" [class.inactive]="!u.isActive">
+          
+          <!-- Dettagli Operatore -->
+          <div class="user-main-info">
+            <div class="avatar">
+              {{ u.username.slice(0, 2).toUpperCase() }}
+            </div>
+            <div class="user-details">
+              <div class="user-headline">
+                <span class="username">{{ u.username }}</span>
+                <span class="status-pill" [class.active]="u.isActive">
+                  {{ u.isActive ? 'Attivo' : 'Disattivato' }}
+                </span>
+              </div>
+              <span class="user-id">ID: #{{ u.id }}</span>
+            </div>
+          </div>
+
+          <!-- Azioni e Controlli -->
+          <div class="user-actions">
+            
+            <!-- Selector Ruolo CORRETTO -->
+            <div class="role-selector">
+              <label>Ruolo:</label>
+              <select (change)="onChangeRole(u.id, $event)">
+                <option *ngFor="let r of roles" [value]="r" [selected]="u.role === r">
+                  {{ roleLabels[r] || r }}
+                </option>
+              </select>
+            </div>
+
+            <!-- Toggle Stato -->
+            <button 
+              class="btn-status" 
+              [class.btn-danger]="u.isActive" 
+              [class.btn-success]="!u.isActive"
+              (click)="onToggleStatus(u.id, u.isActive)"
+            >
+              {{ u.isActive ? 'Disattiva' : 'Attiva' }}
+            </button>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>

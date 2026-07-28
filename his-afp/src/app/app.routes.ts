@@ -20,6 +20,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/modifica-pz/modifica-pz').then((m) => m.ModificaPz),
   },
   {
+    path: 'personale',
+    loadComponent: () =>
+      import('./features/personale/personale.component').then((m) => m.PersonaleComponent),
+  },
+  {
     path: 'stato-servizi',
     loadComponent: () =>
       import('./features/stato-servizi/stato-servizi').then((m) => m.StatoServizi),
