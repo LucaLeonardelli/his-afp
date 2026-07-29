@@ -1,0 +1,70 @@
+<div class="search-card">
+  <div class="search-header">
+    <h2>🔍 Ricerca Paziente Storico</h2>
+    <p>Cerca il paziente prima di procedere all'accettazione per evitare duplicati.</p>
+  </div>
+
+  <!-- TAB SELEZIONE MODALITÀ DI RICERCA -->
+  <div class="tab-buttons">
+    <button 
+      type="button" 
+      [class.active]="searchMode === 'CF'" 
+      (click)="switchMode('CF')">
+      Per Codice Fiscale
+    </button>
+    <button 
+      type="button" 
+      [class.active]="searchMode === 'ANAGRAFICA'" 
+      (click)="switchMode('ANAGRAFICA')">
+      Per Nome, Cognome e Data Nascita
+    </button>
+  </div>
+
+  <!-- FORM 1: RICERCA CODICE FISCALE -->
+  <form *ngIf="searchMode === 'CF'" [formGroup]="cfForm" (ngSubmit)="onSearchCF()" class="search-form">
+    <div class="form-group">
+      <label for="cf">Codice Fiscale</label>
+      <input id="cf" type="text" formControlName="codiceFiscale" placeholder="es. RSSMRA80E20H501U" style="text-transform: uppercase;">
+    </div>
+    <button type="submit" [disabled]="cfForm.invalid" class="btn-search">Cerca per CF</button>
+  </form>
+
+  <!-- FORM 2: RICERCA ANAGRAFICA -->
+  <form *ngIf="searchMode === 'ANAGRAFICA'" [formGroup]="anagraficaForm" (ngSubmit)="onSearchAnagrafica()" class="search-form grid-3">
+    <div class="form-group">
+      <label for="nome">Nome</label>
+      <input id="nome" type="text" formControlName="nome" placeholder="es. Mario">
+    </div>
+    <div class="form-group">
+      <label for="cognome">Cognome</label>
+      <input id="cognome" type="text" formControlName="cognome" placeholder="es. Rossi">
+    </div>
+    <div class="form-group">
+      <label for="dataNascita">Data di Nascita</label>
+      <input id="dataNascita" type="date" formControlName="dataNascita">
+    </div>
+    <button type="submit" [disabled]="anagraficaForm.invalid" class="btn-search full-width">Cerca Anagrafica</button>
+  </form>
+
+  <!-- PULSANTE SE PAZIENTE È NUOVO -->
+  <div class="new-patient-box">
+    <span>Paziente non presente in archivio?</span>
+    <button type="button" class="btn-secondary" (click)="onNewPatient()">+ Nuovo Paziente</button>
+  </div>
+
+  <!-- RISULTATI RICERCA -->
+  <div class="results-section" *ngIf="service.searchResults().length > 0">
+    <h3>Risultati Trovati ({{ service.searchResults().length }})</h3>
+    <div class="results-list">
+      <div *ngFor="let p of service.searchResults()" class="patient-result-card">
+        <div class="patient-info">
+          <strong>{{ p.nome }} {{ p.cognome }}</strong>
+          <span>CF: {{ p.codiceFiscale }} | Data Nascita: {{ p.dataNascita }}</span>
+        </div>
+        <button type="button" class="btn-select" (click)="onSelectPaziente(p)">
+          Seleziona Paziente
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,96 @@
+<div class="form-card">
+  <div class="form-header">
+    <div class="badge-status" [class.badge-existing]="!service.isNewPatient()" [class.badge-new]="service.isNewPatient()">
+      {{ service.isNewPatient() ? '🆕 Registrazione Nuovo Paziente' : '👤 Paziente Storico Selezionato' }}
+    </div>
+    <h2>Modulo di Accettazione e Triage</h2>
+  </div>
+
+  <form [formGroup]="admissionForm" (ngSubmit)="onSubmit()" class="modern-form">
+    
+    <!-- SEZIONE DATI ANAGRAFICI -->
+    <fieldset class="form-section">
+      <legend>Dati Anagrafici Paziente</legend>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="nome">Nome</label>
+          <input id="nome" type="text" formControlName="nome" [readOnly]="!service.isNewPatient()">
+        </div>
+
+        <div class="form-group">
+          <label for="cognome">Cognome</label>
+          <input id="cognome" type="text" formControlName="cognome" [readOnly]="!service.isNewPatient()">
+        </div>
+
+        <div class="form-group">
+          <label for="dataNascita">Data di Nascita</label>
+          <input id="dataNascita" type="date" formControlName="dataNascita" [readOnly]="!service.isNewPatient()">
+        </div>
+
+        <div class="form-group">
+          <label for="codiceFiscale">Codice Fiscale</label>
+          <input id="codiceFiscale" type="text" formControlName="codiceFiscale" style="text-transform: uppercase;" [readOnly]="!service.isNewPatient()">
+        </div>
+
+        <div class="form-group">
+          <label for="sex">Sesso</label>
+          <select id="sex" formControlName="sex" [disabled]="!service.isNewPatient()">
+            <option value="M">Maschile (M)</option>
+            <option value="F">Femminile (F)</option>
+            <option value="ALTRO">Altro</option>
+          </select>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- SEZIONE SINTOMI E TRIAGE -->
+    <fieldset class="form-section">
+      <legend>Dati Clinici & Triage Ingresso</legend>
+      <div class="form-grid">
+        
+        <div class="form-group">
+          <label for="codiceColore">Codice Colore Triage</label>
+          <select id="codiceColore" formControlName="codiceColore">
+            <option value="">-- Seleziona Colore --</option>
+            <option *ngFor="let c of service.triageColors()" [value]="c.code">
+              {{ c.displayName }} ({{ c.code }})
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="patologiaCode">Patologia Presunta</label>
+          <select id="patologiaCode" formControlName="patologiaCode">
+            <option value="">-- Seleziona Patologia --</option>
+            <option *ngFor="let p of service.pathologies()" [value]="p.code">
+              {{ p.description }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="modalitaArrivoCode">Modalità di Arrivo</label>
+          <select id="modalitaArrivoCode" formControlName="modalitaArrivoCode">
+            <option value="">-- Seleziona Modalità --</option>
+            <option *ngFor="let a of service.arrivalModes()" [value]="a.code">
+              {{ a.description }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="noteTriage">Note di Triage / Sintomi Rilevati</label>
+          <textarea id="noteTriage" formControlName="noteTriage" rows="3" placeholder="Descrivere i sintomi principali lamentati dal paziente..."></textarea>
+        </div>
+
+      </div>
+    </fieldset>
+
+    <!-- AZIONI FORM -->
+    <div class="form-actions">
+      <button type="button" class="btn-cancel" (click)="onCancel()">← Torna alla Ricerca</button>
+      <button type="submit" [disabled]="admissionForm.invalid" class="btn-submit">Conferma Accettazione</button>
+    </div>
+
+  </form>
+</div>

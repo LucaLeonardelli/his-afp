@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { provideHttpClient } from '@angular/common/http';
 import { AccettazionePz } from './accettazione-pz';
 
 describe('AccettazionePz', () => {
@@ -8,7 +8,8 @@ describe('AccettazionePz', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AccettazionePz]
+      imports: [AccettazionePz],
+      providers: [provideHttpClient()]
     })
     .compileComponents();
 
