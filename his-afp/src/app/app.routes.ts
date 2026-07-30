@@ -24,6 +24,10 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/personale/personale.component').then((m) => m.PersonaleComponent),
   },
+    {
+    path: 'dimessi',
+    loadComponent: () => import('./features/monitor-dimessi/monitor-dimessi.component').then(m => m.MonitorDimessiComponent)
+  },
   {
     path: 'stato-servizi',
     loadComponent: () =>

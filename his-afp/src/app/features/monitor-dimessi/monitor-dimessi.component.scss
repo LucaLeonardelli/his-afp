@@ -1,0 +1,120 @@
+.container {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.d-flex {
+  display: flex;
+}
+
+.justify-content-between {
+  justify-content: space-between;
+}
+
+.align-items-center {
+  align-items: center;
+}
+
+.mb-4 {
+  margin-bottom: 1.5rem;
+}
+
+.text-muted {
+  color: #6c757d;
+  margin-top: 0.25rem;
+}
+
+.fw-bold {
+  font-weight: 600;
+}
+
+/* Pulsante */
+.btn {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border: 1px solid #0d6efd;
+  background-color: white;
+  color: #0d6efd;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: #0d6efd;
+    color: white;
+  }
+}
+
+/* Tabella */
+.table-responsive {
+  overflow-x: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e9ecef;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+
+  th, td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid #e9ecef;
+  }
+
+  th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: #495057;
+
+    &:hover {
+      background-color: #e9ecef;
+    }
+  }
+
+  tbody tr:hover {
+    background-color: #f8f9fa;
+  }
+}
+
+/* Badge e codici */
+.badge {
+  display: inline-block;
+  padding: 0.35em 0.65em;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 4px;
+
+  &.bg-secondary {
+    background-color: #6c757d;
+    color: white;
+    font-family: monospace;
+  }
+
+  &.bg-success-subtle {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    border: 1px solid #badbcc;
+  }
+}
+
+code {
+  font-family: monospace;
+  background-color: #f1f3f5;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  color: #d63384;
+}
+
+/* Box Nessun Risultato */
+.alert {
+  padding: 1rem;
+  border-radius: 6px;
+  background-color: #cff4fc;
+  color: #055160;
+  border: 1px solid #b6effb;
+  text-align: center;
+}
