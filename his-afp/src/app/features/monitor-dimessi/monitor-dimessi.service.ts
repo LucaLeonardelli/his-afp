@@ -2,16 +2,15 @@ import { inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
 export interface PazienteDimesso {
-  id: number;
+  id?: number;
   braccialetto: string;
   nome?: string;
   cognome?: string;
   codiceFiscale?: string;
-  stato: string;
-  data_ora_dimissione?: string;
+  stato?: string;
   dataOraDimissione?: string;
+  data_ora_dimissione?: string;
   dataDimissione?: string;
-  patient?: any; // Per verificare se i dati anagrafici sono dentro un oggetto annidato
 }
 
 @Injectable({
@@ -27,39 +26,29 @@ export class MonitorDimessiService {
   loadDimessiUltime24h(): void {
     this.isLoading.set(true);
 
-    this.#http.get<any>(`${this.#baseUrl}/admissions`).subscribe({
+    this.#http.get<any>(`${this.#baseUrl}/admissions/reports/discharged`).subscribe({
       next: (res) => {
-        // --- LOG 1: Vediamo cosa risponde davvero l'API ---
-        console.log('📡 Risposta grezza dal Server:', res);
+        console.log('📡 Risposta grezza dal Report Dimessi:', res);
 
-        // Se l'API restituisce l'array diretto oppure res.data
-        const allData: PazienteDimesso[] = Array.isArray(res) ? res : (res.data || []);
-        console.log('📋 Lista admissions ricevuta:', allData);
+        // Estraiamo l'array data risposto da Express: { status: 'success', data: [...] }
+        const rawList: any[] = Array.isArray(res) ? res : (res.data || []);
+        console.log('📋 Dati grezzi dal Database:', rawList);
 
-        const now = new Date().getTime();
-        const twentyFourHoursAgo = now - (24 * 60 * 60 * 1000);
+        // Mappiamo i campi. Il DB ha già filtrato i dimessi nelle ultime 24h!
+        const listaDimessi: PazienteDimesso[] = rawList.map(pz => ({
+          ...pz,
+          stato: 'DIM',
+          codiceFiscale: pz.codiceFiscale || pz.codice_fiscale || '-',
+          dataOraDimissione: pz.dataOraDimissione || pz.data_ora_dimissione
+        }));
 
-        const filtrati = allData.filter(pz => {
-          const dataStringa = pz.data_ora_dimissione || pz.dataOraDimissione || pz.dataDimissione;
-          
-          console.log(`Paziente ${pz.braccialetto}: stato=${pz.stato}, data=${dataStringa}`);
+        console.log('✅ Pazienti dimessi pronti per la vista:', listaDimessi);
 
-          if (pz.stato !== 'DIM' || !dataStringa) {
-            return false;
-          }
-
-          const dischargeTime = new Date(dataStringa).getTime();
-          return dischargeTime >= twentyFourHoursAgo;
-        });
-
-        // --- LOG 2: Vediamo cosa ha filtrato ---
-        console.log('✅ Pazienti filtrati con successo:', filtrati);
-
-        this.dimessi.set(filtrati);
+        this.dimessi.set(listaDimessi);
         this.isLoading.set(false);
       },
       error: (err) => {
-        console.error('❌ Errore HTTP nella chiamata:', err);
+        console.error('❌ Errore HTTP nella chiamata dimessi:', err);
         this.dimessi.set([]);
         this.isLoading.set(false);
       }
